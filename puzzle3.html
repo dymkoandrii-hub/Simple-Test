@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle 3</title>
+</head>
+<body>
+
+<h1>Puzzle 3</h1>
+<hr>
+
+<p>An image was recovered from the archive.</p>
+
+<img src="apple.png" width="300" alt="A red apple">
+
+<p>Some things contain more than what you see.</p>
+
+<p>Investigate the image to find its hidden message.</p>
+
+<input id="answer" placeholder="Enter decoded message">
+<button onclick="checkAnswer()">Submit</button>
+
+<p id="result"></p>
+
+<script>
+if (localStorage.getItem("puzzle2Solved") !== "true") {
+    document.body.innerHTML =
+        "<h1>You must complete Puzzle 2 first.</h1>";
+}
+
+function checkAnswer() {
+    const answer = document.getElementById("answer")
+        .value.trim().toUpperCase();
+
+    if (answer === "THE ARCHIVE IS NOT EMPTY") {
+        localStorage.setItem("puzzle3Solved", "true");
+        document.getElementById("result").textContent =
+            "Correct. You found the hidden message.";
+    } else {
+        document.getElementById("result").textContent =
+            "Incorrect. Keep investigating.";
+    }
+}
+</script>
+
+</body>
+</html>
